@@ -133,7 +133,11 @@ class allocations_table extends \table_sql {
             return $x->userid;
         },
                 $this->ratingallocate->get_users_with_ratings());
-        $userwithrating = \user_get_users_by_id($userwithratingids);
+        if (is_callable([\core\user::class, 'get_users_by_id'])) {
+            $userwithrating = \core\user::get_users_by_id($userwithratingids);
+        } else {
+            $userwithrating = \user_get_users_by_id($userwithratingids);
+        }
 
         if ($this->is_downloading()) {
             // Search for all users, who rated but were not allocated and add them to the data set.
