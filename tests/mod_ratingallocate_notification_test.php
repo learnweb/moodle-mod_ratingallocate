@@ -15,6 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 namespace mod_ratingallocate;
+
 use mod_ratingallocate\task\send_distribution_notification;
 
 defined('MOODLE_INTERNAL') || die();

@@ -23,6 +23,7 @@
  */
 
 namespace mod_ratingallocate;
+
 use coding_exception;
 use dml_exception;
 

@@ -23,6 +23,7 @@
  * @copyright  2014 M Schulze
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 defined('MOODLE_INTERNAL') || die();
 
 require_once(dirname(__FILE__) . '/../locallib.php');
@@ -72,7 +73,8 @@ class solver_edmonds_karp extends distributor {
         // with Bellman-Ford as search function (see: Edmonds-Karp in Introduction to Algorithms)
         // http://stackoverflow.com/questions/6681075/while-loop-in-php-with-assignment-operator
         // Look for an augmenting path (a shortest path from the source to the sink).
-        while ($path = $this->find_shortest_path_bellf($source, $sink)) { // If the function returns null, the while will stop.
+        // If the function returns null, the while will stop.
+        while ($path = $this->find_shortest_path_bellf($source, $sink)) {
             // Reverse the augmentin path, thereby distributing a user into a group.
             $this->augment_flow($path);
             unset($path); // Clear up old path.
@@ -97,22 +99,28 @@ class solver_edmonds_karp extends distributor {
         $count = $this->graph['count'];
 
         // Step 1: initialize graph.
-        for ($i = 0; $i < $count; $i++) { // For each vertex v in vertices.
-            if ($i == $from) {// If v is source then weight[v] := 0.
+        // For each vertex v in vertices.
+        for ($i = 0; $i < $count; $i++) {
+            // If v is source then weight[v] := 0.
+            if ($i == $from) {
                 $dists[$i] = 0;
-            } else {// Else set weight[v] to infinity.
+                // Else set weight[v] to infinity.
+            } else {
                 $dists[$i] = INF;
             }
             $preds[$i] = null; // Set predecessor[v] to null.
         }
 
         // Step 2: relax edges repeatedly.
-        for ($i = 0; $i < $count; $i++) { // For i from 1 to size(vertices)-1:.
+        // For i from 1 to size(vertices)-1:.
+        for ($i = 0; $i < $count; $i++) {
             $updatedsomething = false;
-            foreach ($this->graph as $key => $edges) { // For each edge (u, v) with weight w in edges:.
+            // For each edge (u, v) with weight w in edges:.
+            foreach ($this->graph as $key => $edges) {
                 if (is_array($edges)) {
                     foreach ($edges as $key2 => $edge) {
-                        if ($dists[$edge->from] + $edge->weight < $dists[$edge->to]) { // If weight[u] + w < weight[v]:.
+                        // If weight[u] + w < weight[v]:.
+                        if ($dists[$edge->from] + $edge->weight < $dists[$edge->to]) {
                             $dists[$edge->to] = $dists[$edge->from] + $edge->weight; // Set weight[v] := weight[u] + w.
                             $preds[$edge->to] = $edge->from; // Set predecessor[v] := u.
                             $updatedsomething = true;
