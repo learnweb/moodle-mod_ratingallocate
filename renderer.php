@@ -19,7 +19,6 @@ use mod_ratingallocate\output\ratingallocate_header;
 use mod_ratingallocate\output\ratingallocate_choice_status;
 use mod_ratingallocate\ratingallocate;
 
-
 defined('MOODLE_INTERNAL') || die();
 
 require_once(dirname(__FILE__) . '/locallib.php');
@@ -434,7 +433,8 @@ class mod_ratingallocate_renderer extends plugin_renderer_base {
         // To early to rate.
         if ($status->accesstimestart > $time) {
             $this->add_notification(get_string('too_early_to_rate', RATINGALLOCATE_MOD_NAME), 'notifymessage');
-        } else if ($status->accesstimestop < $time) { // Too late to rate.
+            // Too late to rate.
+        } else if ($status->accesstimestop < $time) {
             // If results already published.
             if ($status->ispublished == true) {
                 if (count($status->allocations) > 0) {

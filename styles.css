@@ -122,11 +122,11 @@
 .ratingallocate_ratings_table tr.ratingallocate_summary td {
     position: sticky;
     bottom: 0;
-    background-color: #fff;
+    background-color: var(--mds-bg-surface-default, #fff);
 }
 
 .ratingallocate_ratings_table thead th {
-    background-color: #fff;
+    background-color: var(--mds-bg-surface-default, #fff);
     position: sticky;
     top: 0;
     z-index: 2;
@@ -134,7 +134,7 @@
 
 .ratingallocate_ratings_table tbody td:first-child,
 .ratingallocate_ratings_table.includegroups tbody td:nth-child(2) {
-    background-color: #fff;
+    background-color: var(--mds-bg-surface-default, #fff);
     z-index: 1;
     font-weight: bold;
 }
