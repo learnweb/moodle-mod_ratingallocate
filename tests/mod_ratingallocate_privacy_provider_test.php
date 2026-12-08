@@ -23,6 +23,7 @@
  */
 
 namespace mod_ratingallocate;
+
 use core_privacy\local\metadata\collection;
 use mod_ratingallocate\privacy\provider;
 

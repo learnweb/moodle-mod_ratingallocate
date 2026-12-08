@@ -19,8 +19,6 @@ namespace mod_ratingallocate;
 use coding_exception;
 use mod_ratingallocate_generator;
 use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\CoversFunction;
-use PHPUnit\Framework\Attributes\CoversMethod;
 use stdClass;
 
 defined('MOODLE_INTERNAL') || die();
@@ -40,13 +38,6 @@ require_once(__DIR__ . '/../locallib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 #[CoversClass(ratingallocate::class)]
-#[CoversFunction('get_choice_groups')]
-#[CoversFunction('get_all_groups_of_choices')]
-#[CoversFunction('get_user_groupids')]
-#[CoversFunction('get_undistributed_users_with_groupscount')]
-#[CoversFunction('get_undistributed_users')]
-#[CoversFunction('get_choices_with_allocationcount')]
-#[CoversFunction('get_allocations_for_user')]
 final class mod_ratingallocate_allocate_unrated_test extends \advanced_testcase {
     /** @var stdClass Course object. */
     private stdClass $course;

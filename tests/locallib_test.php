@@ -15,6 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 namespace mod_ratingallocate;
+
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
@@ -24,7 +25,6 @@ require_once(dirname(__FILE__) . '/../locallib.php');
 use mod_ratingallocate\db as this_db;
 use mod_ratingallocate_generator;
 use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\CoversFunction;
 
 /**
  * mod_ratingallocate generator tests
@@ -37,11 +37,6 @@ use PHPUnit\Framework\Attributes\CoversFunction;
  * @covers \mod_ratingallocate\ratingallocate
  */
 #[CoversClass(ratingallocate::class)]
-#[CoversFunction('get_choices_with_allocationcount')]
-#[CoversFunction('distribute_choices')]
-#[CoversFunction('get_options_titles')]
-#[CoversFunction('get_allocations')]
-#[CoversFunction('get_ratings_for_rateable_choices')]
 final class locallib_test extends \advanced_testcase {
     /**
      * Tests a simple allocation scenario.

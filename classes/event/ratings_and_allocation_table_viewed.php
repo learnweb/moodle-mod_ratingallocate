@@ -24,7 +24,6 @@
 
 namespace mod_ratingallocate\event;
 
-
 /**
  * The mod_ratingallocate ratings_and_allocation_table_viewed event class.
  *

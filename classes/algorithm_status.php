@@ -15,6 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 namespace mod_ratingallocate;
+
 /**
  * The different status a ratingallocate object can be in according to its algorithm run.
  *
