@@ -18,6 +18,7 @@ namespace mod_ratingallocate;
 
 use mod_ratingallocate_generator;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -35,11 +36,10 @@ require_once(dirname(__FILE__) . '/../locallib.php');
  * @covers \mod_ratingallocate_generator
  */
 #[CoversClass(mod_ratingallocate_generator::class)]
+#[Group('mod_ratingallocate')]
 final class mod_generator_test extends \advanced_testcase {
     /**
      * Test the creation of a mod_ratingallocate instance with choices.
-     *
-     * @covers \mod_ratingallocate_generator::create_instance_with_choices
      */
     public function test_create_instance(): void {
 
@@ -144,8 +144,6 @@ final class mod_generator_test extends \advanced_testcase {
 
     /**
      * Test the creation of a mod_ratingallocate instance with choices and students.
-     *
-     * @covers \mod_ratingallocate_generator::get_ratingallocate_for_user
      */
     public function test_mod_ratingallocate_generated_module(): void {
         $choicedata = mod_ratingallocate_generator::get_default_choice_data();

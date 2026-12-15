@@ -17,6 +17,8 @@
 namespace mod_ratingallocate;
 
 use stdClass;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 
 defined('MOODLE_INTERNAL') || die();
 require_once(__DIR__ . '/generator/lib.php');
@@ -31,8 +33,10 @@ require_once(__DIR__ . '/../locallib.php');
  * @copyright  2021 Catalyst IT
  * @author     David Thompson <david.thompson@catalyst.net.nz>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \choice_importer
+ * @covers \mod_ratingallocate\choice_importer
  */
+#[CoversClass(choice_importer::class)]
+#[Group('mod_ratingallocate')]
 final class mod_ratingallocate_choice_importer_test extends \advanced_testcase {
     /** @var object The environment that will be used for testing
      * This Class contains:

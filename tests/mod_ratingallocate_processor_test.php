@@ -16,6 +16,9 @@
 
 namespace mod_ratingallocate;
 
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
+
 defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . '/../locallib.php');
@@ -28,7 +31,12 @@ require_once(__DIR__ . '/../locallib.php');
  * @group mod_ratingallocate
  * @copyright  reischmann
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \mod_ratingallocate\ratingallocate
+ * @covers \mod_ratingallocate\ratings_and_allocations_table
  */
+#[CoversClass(ratingallocate::class)]
+#[CoversClass(ratings_and_allocations_table::class)]
+#[Group('mod_ratingallocate')]
 final class mod_ratingallocate_processor_test extends \advanced_testcase {
     public function setUp(): void {
         global $PAGE;
@@ -39,7 +47,6 @@ final class mod_ratingallocate_processor_test extends \advanced_testcase {
     /**
      * Tests if process_publish_allocations is working after time runs out
      * Assert that the ratingallocate can be published
-     * @covers ::publish_allocation()
      */
     public function test_publishing(): void {
         $ratingallocate = \mod_ratingallocate_generator::get_closed_ratingallocate_for_teacher($this);
@@ -51,7 +58,6 @@ final class mod_ratingallocate_processor_test extends \advanced_testcase {
     /**
      * Tests if process_action_allocation_to_grouping is working before time runs out
      * Assert, that the number of groupings does not change
-     * @covers ::synchronize_allocation_and_grouping()
      */
     public function test_grouping_before_accesstimestop(): void {
         global $DB;
@@ -64,7 +70,6 @@ final class mod_ratingallocate_processor_test extends \advanced_testcase {
     /**
      * Tests if process_action_allocation_to_grouping is working after time runs out
      * Assert, that the number of groupings changes as expected (1 Grouping should be created)
-     * @covers ::synchronize_allocation_and_grouping()
      */
     public function test_grouping_after_accesstimestop(): void {
         global $DB;
@@ -97,7 +102,6 @@ final class mod_ratingallocate_processor_test extends \advanced_testcase {
      * - 1 User with ratings and without allocations
      * - 1 User without ratings or allocations
      * - 1 User without ratings but with allocations
-     * @covers \classes\ratings_and_allocations_table
      */
     public function test_ratings_table_filter(): void {
 
@@ -148,7 +152,6 @@ final class mod_ratingallocate_processor_test extends \advanced_testcase {
      *
      * @return void
      * @throws \coding_exception
-     * @covers \classes\ratings_and_allocations_table
      */
     public function test_ratings_table_groupfilter(): void {
         $this->resetAfterTest();

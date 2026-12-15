@@ -18,14 +18,14 @@ namespace mod_ratingallocate;
 
 use PHP_CodeSniffer\Generators\Generator;
 use PhpOffice\PhpSpreadsheet\Worksheet\Iterator;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . '/generator/lib.php');
 require_once(__DIR__ . '/../locallib.php');
-
-use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\CoversMethod;
 
 /**
  * Tests the method get_status()
@@ -35,9 +35,10 @@ use PHPUnit\Framework\Attributes\CoversMethod;
  * @group mod_ratingallocate
  * @copyright  reischmann
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \mod_ratingallocate\ratingallocate
  */
 #[CoversClass(ratingallocate::class)]
-#[CoversMethod(ratingallocate::class, 'get_status')]
+#[Group('mod_ratingallocate')]
 final class mod_ratingallocate_status_test extends \advanced_testcase {
     public function setUp(): void {
         global $PAGE;
@@ -91,8 +92,8 @@ final class mod_ratingallocate_status_test extends \advanced_testcase {
      * @param \stdClass $expected
      * @return void
      * @throws \coding_exception
-     * @covers \mod_ratingallocate\ratingallocate::get_status
      */
+    #[DataProvider('ratingallocate_provider')]
     public function test_get_status($addtostart, $addtostop, $published, $hasallocations, $expected): void {
         $record = [
                 'name' => 'Rating Allocation',

@@ -25,6 +25,7 @@ require_once(__DIR__ . '/../locallib.php');
 use mod_ratingallocate\db as this_db;
 use mod_ratingallocate\task\cron_task;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * mod_ratingallocate cron tests
@@ -40,6 +41,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @covers \mod_ratingallocate\task\cron_task
  */
 #[CoversClass(cron_task::class)]
+#[Group('mod_ratingallocate')]
 final class cron_test extends \advanced_testcase {
     /** @var $teacher */
     private $teacher;
@@ -50,7 +52,6 @@ final class cron_test extends \advanced_testcase {
      * The cron should run, when the algorithm status is not_started and the rating period ended.
      *
      * @return void
-     * @covers \mod_ratingallocate\task\cron_task::execute
      */
     public function test_successful_run(): void {
         $this->create_ratingallocate(true);
@@ -60,7 +61,8 @@ final class cron_test extends \advanced_testcase {
 
     /**
      * The cron should not run, when the rating period has not ended.
-     * @covers \mod_ratingallocate\task\cron_task::execute
+     *
+     * @return void
      */
     public function test_rating_in_progress(): void {
         $this->create_ratingallocate(false);
@@ -70,7 +72,8 @@ final class cron_test extends \advanced_testcase {
 
     /**
      * The cron should not run, when the algorithm status is running.
-     * @covers \mod_ratingallocate\task\cron_task::execute
+     *
+     * @return void
      */
     public function test_running(): void {
         $this->create_ratingallocate(true, algorithm_status::RUNNING);
@@ -80,7 +83,8 @@ final class cron_test extends \advanced_testcase {
 
     /**
      * The cron should not run, when the algorithm status is failure.
-     * @covers \mod_ratingallocate\task\cron_task::execute
+     *
+     * @return void
      */
     public function test_failure(): void {
         $this->create_ratingallocate(true, algorithm_status::FAILURE);
@@ -90,7 +94,8 @@ final class cron_test extends \advanced_testcase {
 
     /**
      * The cron should not run, when the algorithm status is finished.
-     * @covers \mod_ratingallocate\task\cron_task::execute
+     *
+     * @return void
      */
     public function test_finished(): void {
         $this->create_ratingallocate(true, algorithm_status::FINISHED);
@@ -100,7 +105,8 @@ final class cron_test extends \advanced_testcase {
 
     /**
      * The cron should not change the status of the algorithm, since it is not timedout.
-     * @covers \mod_ratingallocate\task\cron_task::execute
+     *
+     * @return void
      */
     public function test_undue_failure_handling(): void {
         $this->create_ratingallocate(true, algorithm_status::RUNNING, time());
@@ -110,7 +116,8 @@ final class cron_test extends \advanced_testcase {
 
     /**
      * The cron should switch the status of the algorithm to failure, since it has timedout.
-     * @covers \mod_ratingallocate\task\cron_task::execute
+     *
+     * @return void
      */
     public function test_due_failure_handling(): void {
         global $CFG;

@@ -17,6 +17,7 @@
 namespace mod_ratingallocate;
 
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 use stdClass;
 
 defined('MOODLE_INTERNAL') || die();
@@ -32,8 +33,10 @@ require_once(__DIR__ . '/../locallib.php');
  * @copyright  2021 Catalyst IT
  * @author     David Thompson <david.thompson@catalyst.net.nz>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \mod_ratingallocate\ratingallocate
  */
 #[CoversClass(ratingallocate::class)]
+#[Group('mod_ratingallocate')]
 final class mod_ratingallocate_choice_groups_test extends \advanced_testcase {
     /**
      * @var stdClass The environment that will be used for testing
@@ -139,7 +142,6 @@ final class mod_ratingallocate_choice_groups_test extends \advanced_testcase {
      * Test the setup.
      *
      * @return void
-     * @covers ::get_group_selections
      */
     public function test_setup(): void {
         $this->resetAfterTest();
@@ -160,7 +162,6 @@ final class mod_ratingallocate_choice_groups_test extends \advanced_testcase {
      * Test choice groups.
      *
      * @return void
-     * @covers ::filter_choices_by_groups
      */
     public function test_choice_groups(): void {
         $this->resetAfterTest();
@@ -238,7 +239,6 @@ final class mod_ratingallocate_choice_groups_test extends \advanced_testcase {
      * Test update choice groups.
      *
      * @return void
-     * @covers ::update_choice_groups
      */
     public function test_update_choice_groups(): void {
         $this->resetAfterTest();

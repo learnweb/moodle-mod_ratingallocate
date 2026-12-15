@@ -26,6 +26,8 @@ namespace mod_ratingallocate;
 
 use core_privacy\local\metadata\collection;
 use mod_ratingallocate\privacy\provider;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 
 defined('MOODLE_INTERNAL') || die();
 require_once(dirname(__FILE__) . '/generator/lib.php');
@@ -37,8 +39,10 @@ require_once(dirname(__FILE__) . '/generator/lib.php');
  * @copyright  2018 Tamara Gunkel
  * @group      mod_ratingallocate
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \classes\privacy\provider
+ * @covers \mod_ratingallocate\privacy\provider
  */
+#[CoversClass(provider::class)]
+#[Group('mod_ratingallocate')]
 final class mod_ratingallocate_privacy_provider_test extends \core_privacy\tests\provider_testcase {
     /** @var \mod_ratingallocate_generated_module $testmodule */
     protected $testmodule;
