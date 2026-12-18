@@ -102,12 +102,12 @@
 .ratingallocate_ratings_table.includegroups thead th:nth-child(2) {
     position: sticky;
     left: 10rem;
-    border-right: 2px solid #dee2e6;
+    border-right: 2px solid var(--bs-border-color);
 }
 
 .ratingallocate_ratings_table:not(.includegroups) tbody td:first-child,
 .ratingallocate_ratings_table:not(.includegroups) thead th:first-child {
-    border-right: 2px solid #dee2e6;
+    border-right: 2px solid var(--bs-border-color);
 }
 
 .ratingallocate_ratings_table thead th:first-child,
@@ -122,11 +122,11 @@
 .ratingallocate_ratings_table tr.ratingallocate_summary td {
     position: sticky;
     bottom: 0;
-    background-color: #fff;
+    background-color: var(--bs-body-bg);
 }
 
 .ratingallocate_ratings_table thead th {
-    background-color: #fff;
+    background-color: var(--bs-body-bg);
     position: sticky;
     top: 0;
     z-index: 2;
@@ -134,7 +134,7 @@
 
 .ratingallocate_ratings_table tbody td:first-child,
 .ratingallocate_ratings_table.includegroups tbody td:nth-child(2) {
-    background-color: #fff;
+    background-color: var(--bs-body-bg);
     z-index: 1;
     font-weight: bold;
 }

@@ -31,7 +31,9 @@ require_once($CFG->dirroot . '/mod/ratingallocate/solver/ford-fulkerson-koegel.p
  * @copyright  original Version 2013 Stefan Koegel
  * @copyright  2014 M Schulze
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \solver
+ * @covers \distributor
+ * @covers \solver_edmonds_karp
+ * @covers \solver_ford_fulkerson
  */
 final class mod_ratingallocate_solver_test extends \basic_testcase {
     /**
