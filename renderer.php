@@ -745,7 +745,7 @@ class mod_ratingallocate_renderer extends plugin_renderer_base {
                     get_string('choice_table_tools', 'mod_ratingallocate')]);
         }
         $table->set_attribute('id', 'mod_ratingallocateshowoptions');
-        $table->set_attribute('class', 'admintable generaltable');
+        $table->set_attribute('class', 'admintable generaltable my-3');
         $table->setup();
 
         $choices = $ratingallocate->get_choices();
