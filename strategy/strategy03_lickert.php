@@ -183,7 +183,7 @@ class mod_ratingallocate_view_form extends \ratingallocate_options_strategyform 
 
     /**Get maximal amount how many times a user is allowed to rate a choice with "NO".
      * Create new strategy.
-     * @param $strategyoptions
+     * @param array $strategyoptions
      * @return strategy
      * @throws \coding_exception
      */

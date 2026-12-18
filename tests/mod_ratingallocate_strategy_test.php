@@ -15,7 +15,10 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 namespace mod_ratingallocate;
+
 use mod_ratingallocate\strategy_yesno\strategy;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * mod_ratingallocate processor tests
@@ -25,20 +28,25 @@ use mod_ratingallocate\strategy_yesno\strategy;
  * @group mod_ratingallocate
  * @copyright  reischmann
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers ::validate_settings()
+ * @covers \mod_ratingallocate\strategy_yesno\strategy
+ * @covers \mod_ratingallocate\strategy_yesmaybeno\strategy
+ * @covers \mod_ratingallocate\strategy_lickert\strategy
+ * @covers \mod_ratingallocate\strategy_points\strategy
+ * @covers \mod_ratingallocate\strategy_order\strategy
+ * @covers \mod_ratingallocate\strategy_tickyes\strategy
  */
-
-/**
- * Strategy test
- *
- * @package mod_ratingallocate
- */
+#[CoversClass(\mod_ratingallocate\strategy_yesno\strategy::class)]
+#[CoversClass(\mod_ratingallocate\strategy_yesmaybeno\strategy::class)]
+#[CoversClass(\mod_ratingallocate\strategy_lickert\strategy::class)]
+#[CoversClass(\mod_ratingallocate\strategy_points\strategy::class)]
+#[CoversClass(\mod_ratingallocate\strategy_order\strategy::class)]
+#[CoversClass(\mod_ratingallocate\strategy_tickyes\strategy::class)]
+#[Group('mod_ratingallocate')]
 final class mod_ratingallocate_strategy_test extends \advanced_testcase {
     /**
      * Test for correct validation of settings
      *
      * @return void
-     * @covers \strategy\strategy01_yes_no
      */
     public function test_yes_no_validation(): void {
         // Attribute required.
@@ -58,7 +66,6 @@ final class mod_ratingallocate_strategy_test extends \advanced_testcase {
     /**
      * Test for correct validation of settings
      *
-     * @covers \strategy\strategy02_yes_maybe_no
      */
     public function test_yes_maybe_no_validation(): void {
         // Attribute required.
@@ -78,7 +85,6 @@ final class mod_ratingallocate_strategy_test extends \advanced_testcase {
     /**
      * Test for correct validation of settings
      *
-     * @covers \strategy\strategy03_lickert
      */
     public function test_lickert_validation(): void {
         // Attribute required.
@@ -110,7 +116,6 @@ final class mod_ratingallocate_strategy_test extends \advanced_testcase {
     /**
      * Test for correct validation of settings
      *
-     * @covers \strategy\strategy04_points
      */
     public function test_points_validation(): void {
         // Attribute required.
@@ -154,7 +159,6 @@ final class mod_ratingallocate_strategy_test extends \advanced_testcase {
     /**
      * Test for correct validation of settings
      *
-     * @covers \strategy\strategy05_order
      */
     public function test_order_validation(): void {
         // Attribute required.
@@ -174,7 +178,6 @@ final class mod_ratingallocate_strategy_test extends \advanced_testcase {
     /**
      * Test for correct validation of settings
      *
-     * @covers \strategy\strategy06_tickyes
      */
     public function test_tickyes_validation(): void {
         // Attribute required.

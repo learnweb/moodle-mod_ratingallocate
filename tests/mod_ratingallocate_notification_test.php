@@ -15,7 +15,10 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 namespace mod_ratingallocate;
+
 use mod_ratingallocate\task\send_distribution_notification;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 
 defined('MOODLE_INTERNAL') || die();
 require_once(__DIR__ . '/../locallib.php');
@@ -28,7 +31,10 @@ require_once(__DIR__ . '/../locallib.php');
  * @group      mod_ratingallocate
  * @copyright  2018 T Reischmann
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \mod_ratingallocate\task\send_distribution_notification
  */
+#[CoversClass(send_distribution_notification::class)]
+#[Group('mod_ratingallocate')]
 final class mod_ratingallocate_notification_test extends \advanced_testcase {
     /**
      * Choice 1.
@@ -42,7 +48,6 @@ final class mod_ratingallocate_notification_test extends \advanced_testcase {
     /**
      * Tests if publishing the allocation send messages with the right content to the right users.
      *
-     * @covers ::send_distribution_notification()
      */
     public function test_allocation_notification(): void {
         $course = $this->getDataGenerator()->create_course();

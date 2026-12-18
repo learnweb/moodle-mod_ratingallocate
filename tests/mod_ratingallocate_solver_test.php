@@ -15,6 +15,10 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 namespace mod_ratingallocate;
+
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
+
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
@@ -31,8 +35,12 @@ require_once($CFG->dirroot . '/mod/ratingallocate/solver/ford-fulkerson-koegel.p
  * @copyright  original Version 2013 Stefan Koegel
  * @copyright  2014 M Schulze
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \solver
+ * @covers \solver_edmonds_karp
+ * @covers \solver_ford_fulkerson
  */
+#[CoversClass(\solver_edmonds_karp::class)]
+#[CoversClass(\solver_ford_fulkerson::class)]
+#[Group('mod_ratingallocate')]
 final class mod_ratingallocate_solver_test extends \basic_testcase {
     /**
      * Perform race.
@@ -148,7 +156,6 @@ final class mod_ratingallocate_solver_test extends \basic_testcase {
      * Test Edmonds-Karp algorithm.
      *
      * @return void
-     * @covers \solver_edmonds_karp
      */
     public function test_edmondskarp(): void {
         $choices = [];

@@ -28,10 +28,12 @@
 
 use mod_ratingallocate\ratingallocate;
 
-require_once(dirname(__FILE__) . '/../../../config.php'); // To include $CFG, for example.
+// To include $CFG, for example.
+require_once(dirname(__FILE__) . '/../../../config.php');
 require_once(dirname(__FILE__) . '/../locallib.php');
 
-$id = required_param('id', PARAM_INT); // Course_module ID, or.
+// Course_module ID, or.
+$id = required_param('id', PARAM_INT);
 $action = optional_param('action', '', PARAM_ACTION);
 
 if ($id) {
@@ -143,10 +145,12 @@ class lp_export_write {
      */
     protected function send_header() {
         global $CFG;
-        if (strpos($CFG->wwwroot, 'https://') === 0) { // For https sites - watch out for IE! KB812935 and KB316431.
+        // For https sites - watch out for IE! KB812935 and KB316431.
+        if (strpos($CFG->wwwroot, 'https://') === 0) {
             header('Cache-Control: max-age=10');
             header('Pragma: ');
-        } else { // Normal http - prevent caching at all cost.
+            // Normal http - prevent caching at all cost.
+        } else {
             header('Cache-Control: private, must-revalidate, pre-check=0, post-check=0, max-age=0');
             header('Pragma: no-cache');
         }
@@ -197,7 +201,8 @@ foreach ($ratingscells as $userid => $userrating) {
     $nbkursakt = '';
     foreach ($userrating as $choiceid => $rating) {
         $usercoursevar = 'u' . $userid . '_c' . $choiceid;
-        if ($rating > 0) {   // If the user rejected this choice, he can't be allocated to it.
+        // If the user rejected this choice, he can't be allocated to it.
+        if ($rating > 0) {
             $usernb .= '+' . $usercoursevar . ' ';
         }
         $zielfkt .= '+' . $rating . '*' . $usercoursevar;
