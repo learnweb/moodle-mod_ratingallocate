@@ -102,12 +102,12 @@
 .ratingallocate_ratings_table.includegroups thead th:nth-child(2) {
     position: sticky;
     left: 10rem;
-    border-right: 2px solid #dee2e6;
+    border-right: 2px solid var(--bs-border-color, #dee2e6);
 }
 
 .ratingallocate_ratings_table:not(.includegroups) tbody td:first-child,
 .ratingallocate_ratings_table:not(.includegroups) thead th:first-child {
-    border-right: 2px solid #dee2e6;
+    border-right: 2px solid var(--bs-border-color, #dee2e6);
 }
 
 .ratingallocate_ratings_table thead th:first-child,
