@@ -687,23 +687,37 @@ class mod_ratingallocate_renderer extends plugin_renderer_base {
      * @param string|null $action
      */
     public function reports_group($ratingallocateid, $coursemoduleid, $status, $context, $action = '') {
-        $output = '';
-        $output .= $this->heading(get_string('reports_group', RATINGALLOCATE_MOD_NAME), 2);
-        $output .= $this->box_start();
+        $actions = [
+            ACTION_SHOW_RATINGS_AND_ALLOCATION_TABLE => get_string('show_table', RATINGALLOCATE_MOD_NAME),
+            ACTION_SHOW_ALLOCATION_TABLE => get_string('show_allocation_table', RATINGALLOCATE_MOD_NAME),
+            ACTION_SHOW_STATISTICS => get_string('show_allocation_statistics', RATINGALLOCATE_MOD_NAME),
+        ];
 
-        $output .= $this->output->single_select(
-            new moodle_url('/mod/ratingallocate/view.php', ['id' => $coursemoduleid]),
-            'action',
-            [
-                ACTION_SHOW_RATINGS_AND_ALLOCATION_TABLE => get_string('show_table', RATINGALLOCATE_MOD_NAME),
-                ACTION_SHOW_ALLOCATION_TABLE => get_string('show_allocation_table', RATINGALLOCATE_MOD_NAME),
-                ACTION_SHOW_STATISTICS => get_string('show_allocation_statistics', RATINGALLOCATE_MOD_NAME),
-            ],
-            $action
+        // Build the tertiary navigation selector, keyed by the destination URL (see MDL-88183).
+        $menu = [];
+        $selected = null;
+        foreach ($actions as $actionvalue => $label) {
+            $url = new moodle_url('/mod/ratingallocate/view.php',
+                ['id' => $coursemoduleid, 'action' => $actionvalue]);
+            $menu[$url->out(false)] = $label;
+            if ($actionvalue === $action) {
+                $selected = $url->out(false);
+            }
+        }
+
+        $selectmenu = new \core\output\select_menu('ratingallocatereports', $menu, $selected);
+        $selectmenu->set_label(get_string('reports_group', RATINGALLOCATE_MOD_NAME), ['class' => 'accesshide']);
+
+        $selector = $this->render_from_template('core/tertiary_navigation_selector',
+            $selectmenu->export_for_template($this));
+
+        return html_writer::div(
+            html_writer::div(
+                html_writer::div($selector, 'navitem'),
+                'd-flex'
+            ),
+            'container-fluid tertiary-navigation'
         );
-
-        $output .= $this->box_end();
-        return $output;
     }
 
     /**
