@@ -42,7 +42,7 @@ final class mod_ratingallocate_notification_test extends \advanced_testcase {
     /**
      * Tests if publishing the allocation send messages with the right content to the right users.
      *
-     * @covers ::send_distribution_notification()
+     * @covers \mod_ratingallocate\task\send_distribution_notification
      */
     public function test_allocation_notification(): void {
         $course = $this->getDataGenerator()->create_course();
