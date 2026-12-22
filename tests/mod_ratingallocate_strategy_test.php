@@ -25,7 +25,6 @@ use mod_ratingallocate\strategy_yesno\strategy;
  * @group mod_ratingallocate
  * @copyright  reischmann
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers ::validate_settings()
  */
 
 /**
@@ -38,7 +37,7 @@ final class mod_ratingallocate_strategy_test extends \advanced_testcase {
      * Test for correct validation of settings
      *
      * @return void
-     * @covers \strategy\strategy01_yes_no
+     * @covers \mod_ratingallocate\strategy_yesno\strategy::validate_settings
      */
     public function test_yes_no_validation(): void {
         // Attribute required.
@@ -58,7 +57,7 @@ final class mod_ratingallocate_strategy_test extends \advanced_testcase {
     /**
      * Test for correct validation of settings
      *
-     * @covers \strategy\strategy02_yes_maybe_no
+     * @covers \mod_ratingallocate\strategy_yesmaybeno\strategy::validate_settings
      */
     public function test_yes_maybe_no_validation(): void {
         // Attribute required.
@@ -78,7 +77,7 @@ final class mod_ratingallocate_strategy_test extends \advanced_testcase {
     /**
      * Test for correct validation of settings
      *
-     * @covers \strategy\strategy03_lickert
+     * @covers \mod_ratingallocate\strategy_lickert\strategy::validate_settings
      */
     public function test_lickert_validation(): void {
         // Attribute required.
@@ -110,7 +109,7 @@ final class mod_ratingallocate_strategy_test extends \advanced_testcase {
     /**
      * Test for correct validation of settings
      *
-     * @covers \strategy\strategy04_points
+     * @covers \mod_ratingallocate\strategy_points\strategy::validate_settings
      */
     public function test_points_validation(): void {
         // Attribute required.
@@ -154,7 +153,7 @@ final class mod_ratingallocate_strategy_test extends \advanced_testcase {
     /**
      * Test for correct validation of settings
      *
-     * @covers \strategy\strategy05_order
+     * @covers \mod_ratingallocate\strategy_order\strategy::validate_settings
      */
     public function test_order_validation(): void {
         // Attribute required.
@@ -174,7 +173,7 @@ final class mod_ratingallocate_strategy_test extends \advanced_testcase {
     /**
      * Test for correct validation of settings
      *
-     * @covers \strategy\strategy06_tickyes
+     * @covers \mod_ratingallocate\strategy_tickyes\strategy::validate_settings
      */
     public function test_tickyes_validation(): void {
         // Attribute required.
