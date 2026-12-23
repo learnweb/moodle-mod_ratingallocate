@@ -1,6 +1,13 @@
 CHANGELOG
 =========
 
+v5.3-r1 (2026-12-18)
+------------------
+* Moodle 5.3 compatible version
+* Updated deprecated user API usage
+* improved dark mode compatibility
+* PHPUnit coding style corrections
+
 Ratingallocate 5.0.0 (2026-02-25)
 ------------------
 

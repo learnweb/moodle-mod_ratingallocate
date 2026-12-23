@@ -21,6 +21,7 @@
  * @copyright 2025 Tamaro Walter
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace mod_ratingallocate;
 
 use cache_helper;
@@ -2430,7 +2431,8 @@ class ratingallocate {
     public function addtestdata() {
         return; // Delete this if you really want to call this function!
         $transaction = $this->db->start_delegated_transaction();
-        for ($i = 2; $i < 502; $i++) { // Set right user id's!
+        // Set right user id's!
+        for ($i = 2; $i < 502; $i++) {
             for ($c = 1; $c <= 21; $c++) {
                 $ratingi = rand(1, 5);
                 if ($ratingi > 0) {

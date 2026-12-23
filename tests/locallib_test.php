@@ -15,6 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 namespace mod_ratingallocate;
+
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
@@ -24,7 +25,7 @@ require_once(dirname(__FILE__) . '/../locallib.php');
 use mod_ratingallocate\db as this_db;
 use mod_ratingallocate_generator;
 use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\CoversFunction;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * mod_ratingallocate generator tests
@@ -37,11 +38,7 @@ use PHPUnit\Framework\Attributes\CoversFunction;
  * @covers \mod_ratingallocate\ratingallocate
  */
 #[CoversClass(ratingallocate::class)]
-#[CoversFunction('get_choices_with_allocationcount')]
-#[CoversFunction('distribute_choices')]
-#[CoversFunction('get_options_titles')]
-#[CoversFunction('get_allocations')]
-#[CoversFunction('get_ratings_for_rateable_choices')]
+#[Group('mod_ratingallocate')]
 final class locallib_test extends \advanced_testcase {
     /**
      * Tests a simple allocation scenario.
@@ -49,7 +46,6 @@ final class locallib_test extends \advanced_testcase {
      * @return void
      * @throws \coding_exception
      * @throws \dml_exception
-     * @covers \mod_ratingallocate\ratingallocate::distribute_choices
      */
     public function test_simple(): void {
         global $DB;
@@ -185,8 +181,6 @@ final class locallib_test extends \advanced_testcase {
     /**
      * Default data has two choices but only one is active.
      * Test if count of rateable choices is 1.
-     *
-     * @covers \mod_ratingallocate\ratingallocate::get_rateable_choices
      */
     public function test_get_ratable_choices(): void {
         $record = mod_ratingallocate_generator::get_default_values();
@@ -197,9 +191,7 @@ final class locallib_test extends \advanced_testcase {
     }
 
     /**
-     * Test if option titles are returned according to the default values
-     *
-     * @covers \mod_ratingallocate\ratingallocate::get_options_titles
+     * Test if option titles are returned according to the default values.
      */
     public function test_get_option_titles_default(): void {
         $expectedresult = [1 => 'Accept', 0 => 'Deny']; // Depends on language file.
@@ -218,9 +210,7 @@ final class locallib_test extends \advanced_testcase {
     }
 
     /**
-     * Test if option titles are returned according to defined custom values
-     *
-     * @covers \mod_ratingallocate\ratingallocate::get_options_titles
+     * Test if option titles are returned according to defined custom values.
      */
     public function test_get_option_titles_custom(): void {
         $expectedresult = [1 => 'Ja1234', 0 => 'Nein1234']; // Test data.
@@ -240,9 +230,7 @@ final class locallib_test extends \advanced_testcase {
     }
 
     /**
-     * Test if option titles are returned according to defined custom values, if ratings consist of just one rating
-     *
-     * @covers \mod_ratingallocate\ratingallocate::get_options_titles
+     * Test if option titles are returned according to defined custom values, if ratings consist of just one rating.
      */
     public function test_get_option_titles_custom1(): void {
         $expectedresult = [1 => 'Ja1234']; // Test data.
@@ -262,9 +250,7 @@ final class locallib_test extends \advanced_testcase {
     }
 
     /**
-     * Test if option titles are returned according to a mixture of defined and custom values
-     *
-     * @covers \mod_ratingallocate\ratingallocate::get_options_titles
+     * Test if option titles are returned according to a mixture of defined and custom values.
      */
     public function test_get_option_titles_mixed(): void {
         $settings = [1 => 'Ja1234']; // Test data.
@@ -287,8 +273,6 @@ final class locallib_test extends \advanced_testcase {
 
     /**
      * Test if reset_userdata works as expected.
-     *
-     * @covers \mod_ratingallocate\ratingallocate::distribute_choices
      */
     public function test_reset_userdata(): void {
         global $DB;
